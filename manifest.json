@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Speed Controller",
+  "version": "3.0",
+  "description": "Control YouTube speed with dark/light mode, shortcuts, and on-screen display.",
+  "permissions": ["storage", "scripting", "activeTab"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "YoutubeSpeedControllerIcon.png",
+      "48": "YoutubeSpeedControllerIcon.png",
+      "128": "YoutubeSpeedControllerIcon.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "commands": {
+    "increase_speed": {
+      "suggested_key": { "default": "Alt+Shift+Up" },
+      "description": "Increase playback speed"
+    },
+    "decrease_speed": {
+      "suggested_key": { "default": "Alt+Shift+Down" },
+      "description": "Decrease playback speed"
+    }
+  }
+}

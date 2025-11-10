@@ -1,0 +1,22 @@
+# Chrome Extension build & system files
+*.zip
+*.crx
+*.pem
+.DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Node & dependencies (if used later)
+node_modules/
+package-lock.json
+dist/
+build/
+
+# OS metadata
+.idea/
+.vscode/
+*.swp

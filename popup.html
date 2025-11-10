@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>YouTube Speed Controller</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --text: #000000;
+        --accent: #0273e6;
+      }
+
+      [data-theme="dark"] {
+        --bg: #121212;
+        --text: #ffffff;
+        --accent: #4da3ff;
+      }
+
+      body {
+        font-family: sans-serif;
+        width: 220px;
+        padding: 10px;
+        background: var(--bg);
+        color: var(--text);
+        transition: background 0.3s, color 0.3s;
+      }
+
+      input[type="range"] {
+        width: 100%;
+        margin: 10px 0;
+      }
+      #speed-value {
+        color: var(--accent);
+        font-weight: bold;
+      }
+      .toggle {
+        margin-top: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <h3>Playback Speed</h3>
+    <input type="range" id="speed-slider" min="0.25" max="4" step="0.25" />
+    <div>Speed: <span id="speed-value">1.0x</span></div>
+    <div class="toggle">
+      <span>Dark mode</span>
+      <input type="checkbox" id="theme-toggle" />
+    </div>
+    <p style="font-size: 12px; color: gray">
+      Use <b>Alt+Shift+↑/↓</b> to adjust
+    </p>
+    <script src="popup.js"></script>
+  </body>
+</html>
