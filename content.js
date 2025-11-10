@@ -1,3 +1,5 @@
+// content.js
+
 async function setSpeed(rate) {
   const video = document.querySelector("video");
   if (video) {
@@ -64,9 +66,43 @@ chrome.runtime.onMessage.addListener((message) => {
   }
 });
 
-// Apply saved speed on load
+// Apply saved speed
 async function applySavedSpeed() {
   const { speed } = await chrome.storage.sync.get("speed");
-  if (speed) setSpeed(speed);
+  if (speed) {
+    const video = document.querySelector("video");
+    if (video) {
+      video.playbackRate = speed;
+      showOverlay(speed);
+    }
+  }
 }
+
+// --- FIX 1: Reapply speed whenever YouTube loads a new video ---
+let lastUrl = location.href;
+
+new MutationObserver(() => {
+  const currentUrl = location.href;
+  if (currentUrl !== lastUrl) {
+    lastUrl = currentUrl;
+    // Wait a bit for the new video to load
+    setTimeout(() => applySavedSpeed(), 1500);
+  }
+}).observe(document, { subtree: true, childList: true });
+
+// --- FIX 2: Handle new <video> elements added dynamically ---
+const videoObserver = new MutationObserver(() => {
+  const video = document.querySelector("video");
+  if (video && !video.dataset.speedHandled) {
+    video.dataset.speedHandled = "true";
+    applySavedSpeed();
+  }
+});
+
+videoObserver.observe(document.body, {
+  childList: true,
+  subtree: true,
+});
+
+// Initial apply
 applySavedSpeed();
